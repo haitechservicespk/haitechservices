@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایپ کا نام چنیں | HAITech Services</title>
+<style>
+:root{--g:#0b3d2e;--gold:#e0b83a;--bg:#f4f6f1;--card:#fff;--tx:#14231c;--mut:#5a6b62;--bar:#cfe6da;--mine:#f4dc8a;--line:#d5dfd8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1c17;--card:#16302a;--tx:#edf3ef;--mut:#a7bcb0;--bar:#1f5442;--mine:#6b5a1c;--line:#27463b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Nastaliq Urdu","Segoe UI",system-ui,sans-serif;line-height:1.8}
+header,footer{background:var(--g);color:var(--gold);text-align:center;padding:14px 12px}
+header{padding-top:max(14px,env(safe-area-inset-top))}
+footer{padding-bottom:max(14px,env(safe-area-inset-bottom));font-size:13px}
+header b{display:block;font-size:18px}
+header a{color:#e7f3ec;font-size:14px;text-decoration:none}
+main{max-width:460px;margin:0 auto;padding:16px 14px 24px}
+p{margin:0 0 10px}
+ul.pts{margin:0 0 12px;padding-inline-start:20px}
+.lead{font-weight:600}
+#list{display:flex;flex-direction:column;gap:8px;padding:0;margin:12px 0;list-style:none}
+button.opt{position:relative;overflow:hidden;width:100%;text-align:start;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx);padding:10px 12px;cursor:pointer;font:inherit;min-height:50px}
+button.opt:focus-visible,.sg input:focus-visible,.sg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.opt .fill{position:absolute;inset:0 0 0 auto;background:var(--bar);width:0;transition:width .35s}
+button.opt.mine{border-color:var(--gold)}
+button.opt.mine .fill{background:var(--mine)}
+button.opt .row{position:relative;display:flex;align-items:center;gap:10px}
+.dot{font-size:20px;line-height:1}
+.num{font-size:13px;color:var(--mut);min-width:22px}
+.nm{flex:1;direction:ltr;text-align:left;font-weight:600;font-size:15px;font-family:system-ui,sans-serif}
+.nm.ur{direction:rtl;text-align:right;font-family:inherit}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+.sg{display:none;margin-top:-2px;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;flex-direction:column;gap:8px}
+.sg.open{display:flex}
+.sg input{font:inherit;direction:ltr;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);min-height:44px}
+.sg button{font:inherit;min-height:44px;border:0;border-radius:8px;background:var(--g);color:var(--gold);cursor:pointer}
+#toast{position:fixed;inset:auto 12px max(16px,env(safe-area-inset-bottom)) 12px;max-width:440px;margin:0 auto;background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+#toast.on{opacity:1}
+.note{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){button.opt .fill{transition:none}}
+</style>
+</head>
+<body>
+<header><b>HAITech Services</b><a href="tel:03087193797">رابطہ: 03087193797</a></header>
+<main>
+<p class="lead">السلام علیکم،</p>
+<p>ہم ایک ایسی عبادتی ایپ بنا رہے ہیں جو نماز، قرآن، اذکار، درود اور ایصالِ ثواب کے روزانہ معمولات کا ریکارڈ رکھتی ہے۔</p>
+<ul class="pts">
+<li>ٹیگ لائن: مجھے نیک بناؤ، یہی میرا نیک سفر ہے</li>
+<li>مقصد: نماز، قرآن، اذکار، درود اور ایصالِ ثواب کا روزانہ کا ریکارڈ</li>
+<li>تخلیق کار: HAITech Services</li>
+</ul>
+<p>اس ایپ کے بہترین نام کے انتخاب کے لیے آپ کی قیمتی رائے درکار ہے۔ اپنے پسندیدہ نام کے ⭕ پر ایک ٹیپ کریں، ووٹ اسی وقت شمار ہو جائے گا:</p>
+<ul id="list"></ul>
+<p class="note">ہر فرد کا ایک ہی ووٹ شمار ہوگا۔ ان شاء اللہ، سب سے زیادہ ووٹ لینے والے نام کو حتمی شکل دی جائے گی۔</p>
+<p class="note">نوٹ: ہر نام کے ساتھ KW لازمی رہے گا۔</p>
+<p>جزاک اللہ خیر<br>By: HAITech Services</p>
+</main>
+<footer>Developed by HAITech Services</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA5yAkrC7CVeCqQWezqiC7yhomMAdLMsD4",
+  authDomain: "haitech-services.firebaseapp.com",
+  projectId: "haitech-services",
+  storageBucket: "haitech-services.firebasestorage.app",
+  messagingSenderId: "131491131508",
+  appId: "1:131491131508:web:b2e96ac18c936d79b3e121"
+};
+
+const NAMES = ["KW-Aamal","KW-Ibadat","KW-IbadatTracker","KW-NekSafar","KW-AmalNama","KW-NekAmal","KW-Zikr","KW-Noor","KW-Deniat","KW-IbadatNama","KW-NoorPulse","KW-Hidaya","KW-Meezan","KW-NekiTrack","KW-MominTrack","KW-TaqwaFlow"];
+// HAITech structure: projects > ProOn > p2 > SoT > LoT_voting / suggestions
+const BASE = ["projects", "ProOn", "p2", "SoT"];
+const KEY = "haitech_p2_vote";
+const toast = document.getElementById("toast");
+let tt;
+function say(t){ toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 4500); }
+const list = document.getElementById("list");
+const counts = {};
+let mine = null, demo = null, vote = null, suggest = null;
+try { mine = localStorage.getItem(KEY); } catch (e) {}
+
+function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+const rows = NAMES.map((n, i) => {
+  const li = mk("li"), b = mk("button", "opt"), fill = mk("span", "fill"), row = mk("span", "row");
+  b.type = "button";
+  const dot = mk("span", "dot", "⭕"), num = mk("span", "num", (i + 1) + "."), nm = mk("span", "nm", n), st = mk("span", "st", "0%");
+  row.append(dot, num, nm, st); b.append(fill, row); li.append(b); list.append(li);
+  counts[n] = 0;
+  b.addEventListener("click", () => doVote(n));
+  return { n, b, fill, st, dot };
+});
+
+// 17: apni tajweez
+const li17 = mk("li"), b17 = mk("button", "opt"), row17 = mk("span", "row");
+b17.type = "button";
+const dot17 = mk("span", "dot", "⭕");
+row17.append(dot17, mk("span", "num", "17."), mk("span", "nm ur", "اپنی تجویز"));
+b17.append(row17); li17.append(b17);
+const form = mk("form", "sg"); form.autocomplete = "off";
+const lab = mk("label", "", "اپنا تجویز کردہ نام لکھیں"); lab.htmlFor = "sgt";
+const inp = mk("input"); inp.id = "sgt"; inp.maxLength = 40; inp.placeholder = "KW-YourName";
+const sb = mk("button", "", "تجویز بھیجیں"); sb.type = "submit";
+form.append(lab, inp, sb); li17.append(form); list.append(li17);
+b17.addEventListener("click", () => {
+  if (mine) { say("آپ پہلے ہی ووٹ دے چکے ہیں۔"); return; }
+  form.classList.toggle("open"); if (form.classList.contains("open")) inp.focus();
+});
+form.addEventListener("submit", ev => { ev.preventDefault(); doSuggest(); });
+
+function paint() {
+  const total = Object.values(counts).reduce((a, c) => a + c, 0);
+  rows.forEach(r => {
+    const p = total ? Math.round(counts[r.n] / total * 100) : 0;
+    r.fill.style.width = p + "%";
+    r.st.textContent = p + "% (" + counts[r.n] + ")";
+    const on = (mine || demo) === r.n;
+    r.b.classList.toggle("mine", on);
+    r.b.setAttribute("aria-pressed", on ? "true" : "false");
+    r.dot.textContent = on ? "✅" : "⭕";
+  });
+  b17.classList.toggle("mine", mine === "17");
+  dot17.textContent = mine === "17" ? "✅" : "⭕";
+}
+paint();
+
+async function doVote(n) {
+  if (mine) { say("آپ پہلے ہی ووٹ دے چکے ہیں۔"); return; }
+  if (!vote) {
+    if (demo) counts[demo]--;
+    demo = n; counts[n]++; paint();
+    say("ٹرائل: یہ ووٹ محفوظ نہیں ہوا۔ Firebase شامل ہونے کے بعد اصل ووٹ لگے گا۔");
+    return;
+  }
+  mine = n; paint();
+  try {
+    await vote(n);
+    try { localStorage.setItem(KEY, n); } catch (e) {}
+    say("آپ کا ووٹ شمار ہو گیا: " + n);
+  } catch (e) {
+    mine = null; paint();
+    say("ووٹ محفوظ نہیں ہو سکا، دوبارہ کوشش کریں۔");
+  }
+}
+
+async function doSuggest() {
+  if (mine) { say("آپ پہلے ہی ووٹ دے چکے ہیں۔"); return; }
+  let t = inp.value.trim();
+  if (!t) { say("پہلے اپنا تجویز کردہ نام لکھیں۔"); return; }
+  if (!suggest) { say("ٹرائل: تجویز محفوظ نہیں ہوئی۔ Firebase شامل ہونے کے بعد اصل تجویز جائے گی۔"); return; }
+  if (!/^kw[-_ ]?/i.test(t)) t = "KW-" + t;
+  t = t.slice(0, 40);
+  try {
+    await suggest(t);
+    mine = "17"; try { localStorage.setItem(KEY, mine); } catch (e) {}
+    inp.value = ""; form.classList.remove("open"); paint();
+    say("آپ کی تجویز شمار ہو گئی: " + t);
+  } catch (e) {
+    say("تجویز محفوظ نہیں ہو سکی، دوبارہ کوشش کریں۔");
+  }
+}
+
+(async function init() {
+  if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("PASTE")) {
+    say("Firebase config ابھی شامل نہیں ہوئی، اس لیے ووٹ محفوظ نہیں ہوں گے۔");
+    return;
+  }
+  try {
+    const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const A = await import(base + "firebase-app.js");
+    const F = await import(base + "firebase-firestore.js");
+    const db = F.getFirestore(A.initializeApp(firebaseConfig));
+    F.onSnapshot(F.collection(db, ...BASE, "LoT_voting"), snap => {
+      snap.forEach(d => { if (d.id in counts) counts[d.id] = d.data().count || 0; });
+      paint();
+    }, () => { say("نتائج لوڈ نہیں ہو سکے۔"); });
+    vote = async n => {
+      const ref = F.doc(db, ...BASE, "LoT_voting", n);
+      try { await F.updateDoc(ref, { count: F.increment(1) }); }
+      catch (e) { await F.setDoc(ref, { count: 1 }); }
+    };
+    suggest = t => F.addDoc(F.collection(db, ...BASE, "suggestions"), { text: t, createdAt: F.serverTimestamp() });
+  } catch (e) {
+    say("ڈیٹا بیس سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے صفحہ دوبارہ کھولیں۔");
+  }
+})();
+</script>
+</body>
+</html>
