@@ -1,0 +1,39 @@
+{
+  "name": "kw-hidaya",
+  "productName": "KW-Hidaya",
+  "version": "1.0.0-test",
+  "description": "KW-Hidaya (working name) - HAITech Services - TEST BUILD",
+  "author": "HAITech Services",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "npx http-server www -p 8080 -c-1",
+    "build:web": "node scripts-copy.js",
+    "electron": "electron .",
+    "dist:win": "electron-builder --win nsis portable appx --x64",
+    "cap:sync": "npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.haitech.kwhidaya",
+    "productName": "KW-Hidaya",
+    "directories": { "output": "dist-desktop" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "target": ["nsis", "portable", "appx"], "artifactName": "KW-Hidaya-${version}-${arch}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "appx": {
+      "identityName": "HAITech.KWHidayaTest",
+      "publisher": "CN=HAITech Services",
+      "publisherDisplayName": "HAITech Services",
+      "applicationId": "KWHidaya"
+    }
+  }
+}
