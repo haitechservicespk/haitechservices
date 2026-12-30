@@ -1,53 +1,18 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KW-Hidaya (TEST)</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body data-theme="emerald">
-<header class="top">
-  <div>
-    <h1 id="appName">KW-Hidaya</h1>
-    <span class="badge">TEST v1.0</span>
-  </div>
-  <select id="theme" aria-label="Theme">
-    <option value="emerald">زمرد</option>
-    <option value="royal">شاہی نیلا</option>
-    <option value="sand">ریتیلا</option>
-  </select>
-</header>
-
-<main>
-  <section class="card glass" id="dateCard">
-    <div id="hijri">—</div>
-    <div id="gregorian" class="muted">—</div>
-    <div id="place" class="muted">—</div>
-  </section>
-
-  <section class="card glass" id="weatherCard">
-    <h2>موسم <small>Weather</small></h2>
-    <div id="weatherBody" class="muted">لوڈ ہو رہا ہے…</div>
-  </section>
-
-  <section class="card glass" id="prayerCard">
-    <h2>نماز کے اوقات <small>Prayer times</small></h2>
-    <div id="nextPrayer" class="next">—</div>
-    <ul id="prayerList"></ul>
-  </section>
-
-  <section class="tiles" id="tiles"></section>
-</main>
-
-<footer>HAITech Services · Test build · نام عارضی ہے</footer>
-<script src="js/app.js"></script>
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-</script>
-</body>
-</html>
+name: Build Web
+on:
+  workflow_call:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KW-Hidaya-web-v1.0-test
+          path: dist-web
