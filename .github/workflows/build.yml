@@ -7,7 +7,7 @@ on:
         required: true
         default: Projects/ProOn/P2
       name:
-        description: "Short name for downloads (e.g. P2)"
+        description: "Short name (e.g. P2)"
         required: true
         default: P2
       platform:
@@ -15,6 +15,9 @@ on:
         required: true
         type: choice
         options: [web, android, windows, ios]
+
+permissions:
+  contents: write
 
 jobs:
   web:
@@ -29,10 +32,13 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --ignore-scripts
       - run: npm run build:web
-      - uses: actions/upload-artifact@v4
+      - run: cd dist-web && zip -r "$GITHUB_WORKSPACE/${{ inputs.name }}-web.zip" .
+      - uses: softprops/action-gh-release@v2
         with:
-          name: ${{ inputs.name }}-web
-          path: ${{ inputs.project }}/dist-web
+          tag_name: ${{ inputs.name }}-test
+          name: ${{ inputs.name }} test build
+          prerelease: true
+          files: ${{ inputs.name }}-web.zip
 
   android:
     if: inputs.platform == 'android'
@@ -52,10 +58,13 @@ jobs:
       - name: Build debug APK
         working-directory: ${{ inputs.project }}/android
         run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/${{ inputs.name }}-android.apk"
+      - uses: softprops/action-gh-release@v2
         with:
-          name: ${{ inputs.name }}-apk
-          path: ${{ inputs.project }}/android/app/build/outputs/apk/debug/*.apk
+          tag_name: ${{ inputs.name }}-test
+          name: ${{ inputs.name }} test build
+          prerelease: true
+          files: ${{ inputs.name }}-android.apk
 
   windows:
     if: inputs.platform == 'windows'
@@ -71,10 +80,12 @@ jobs:
       - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: ${{ inputs.name }}-windows
-          path: |
+          tag_name: ${{ inputs.name }}-test
+          name: ${{ inputs.name }} test build
+          prerelease: true
+          files: |
             ${{ inputs.project }}/dist-desktop/*.exe
             ${{ inputs.project }}/dist-desktop/*.appx
 
@@ -99,8 +110,15 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO
       - name: Zip app
         working-directory: ${{ inputs.project }}/ios/App/build/Build/Products/Debug-iphonesimulator
-        run: zip -r "$GITHUB_WORKSPACE/ios-simulator.zip" App.app
+        run: zip -r "$GITHUB_WORKSPACE/${{ inputs.name }}-ios-simulator.zip" App.app
       - uses: actions/upload-artifact@v4
+        if: false
         with:
-          name: ${{ inputs.name }}-ios
-          path: ios-simulator.zip
+          name: unused
+          path: .
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.name }}-test
+          name: ${{ inputs.name }} test build
+          prerelease: true
+          files: ${{ inputs.name }}-ios-simulator.zip
