@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "KW-Hidaya",
+    "build": "v1.0-test",
+    "note": "Working name for team only. Test build until final title is selected.",
+    "company": "HAITech Services"
+  },
+  "defaultLocation": { "name": "Makkah", "latitude": 21.4225, "longitude": 39.8262 },
+  "prayer": { "method": 1, "school": 0 },
+  "weather": { "units": "celsius", "refreshMinutes": 30 },
+  "dashboardTiles": [
+    { "id": "quran",   "ur": "قرآن",        "en": "Quran",    "status": "planned" },
+    { "id": "hadith",  "ur": "حدیث",        "en": "Hadith",   "status": "planned" },
+    { "id": "prayer",  "ur": "نماز اوقات",  "en": "Prayer",   "status": "live" },
+    { "id": "qibla",   "ur": "قبلہ",        "en": "Qibla",    "status": "planned" },
+    { "id": "tasbih",  "ur": "تسبیح",       "en": "Tasbih",   "status": "planned" },
+    { "id": "chatbot", "ur": "دینی چیٹ بوٹ", "en": "Chatbot",  "status": "planned" },
+    { "id": "loved",   "ur": "اپنے پیارے",   "en": "Loved ones","status": "planned" },
+    { "id": "guide",   "ur": "گائیڈ",       "en": "Guide",    "status": "planned" }
+  ]
+}
