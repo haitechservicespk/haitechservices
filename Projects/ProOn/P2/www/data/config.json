@@ -1,21 +1,42 @@
 {
-  "app": {
-    "name": "KW-Hidaya",
-    "build": "v1.0-test",
-    "note": "Working name for team only. Test build until final title is selected.",
-    "company": "HAITech Services"
-  },
+  "app": { "name": "KW-Hidaya", "build": "v1.0-test (UI 2)", "company": "HAITech Services" },
   "defaultLocation": { "name": "Makkah", "latitude": 21.4225, "longitude": 39.8262 },
-  "prayer": { "method": 1, "school": 0 },
+  "prayer": { "method": 1, "school": 1 },
   "weather": { "units": "celsius", "refreshMinutes": 30 },
-  "dashboardTiles": [
-    { "id": "quran",   "ur": "قرآن",        "en": "Quran",    "status": "planned" },
-    { "id": "hadith",  "ur": "حدیث",        "en": "Hadith",   "status": "planned" },
-    { "id": "prayer",  "ur": "نماز اوقات",  "en": "Prayer",   "status": "live" },
-    { "id": "qibla",   "ur": "قبلہ",        "en": "Qibla",    "status": "planned" },
-    { "id": "tasbih",  "ur": "تسبیح",       "en": "Tasbih",   "status": "planned" },
-    { "id": "chatbot", "ur": "دینی چیٹ بوٹ", "en": "Chatbot",  "status": "planned" },
-    { "id": "loved",   "ur": "اپنے پیارے",   "en": "Loved ones","status": "planned" },
-    { "id": "guide",   "ur": "گائیڈ",       "en": "Guide",    "status": "planned" }
+  "nav": ["home", "quran", "azkar", "voice", "more"],
+  "modules": [
+    { "id": "home",     "ur": "ڈیش بورڈ",        "ic": "🏠", "g": "main",  "live": true },
+    { "id": "prayer",   "ur": "نماز کے اوقات",   "ic": "🕌", "g": "main",  "live": true },
+    { "id": "quran",    "ur": "قرآن و تفسیر",    "ic": "📖", "g": "main",  "live": false },
+    { "id": "hadith",   "ur": "حدیث",            "ic": "📜", "g": "main",  "live": false },
+    { "id": "azkar",    "ur": "ذکر و اذکار",     "ic": "🌙", "g": "main",  "live": true },
+    { "id": "tasbih",   "ur": "تسبیح",           "ic": "📿", "g": "tools", "live": true },
+    { "id": "qibla",    "ur": "قبلہ",            "ic": "🧭", "g": "tools", "live": true },
+    { "id": "calendar", "ur": "کیلنڈر",          "ic": "📅", "g": "tools", "live": true },
+    { "id": "isal",     "ur": "ایصالِ ثواب و دعا", "ic": "🤲", "g": "tools", "live": true },
+    { "id": "voice",    "ur": "وائس اسٹوڈیو",    "ic": "🎙️", "g": "more",  "live": true },
+    { "id": "chat",     "ur": "دینی چیٹ بوٹ",    "ic": "💬", "g": "more",  "live": false },
+    { "id": "library",  "ur": "لائبریری",        "ic": "📚", "g": "more",  "live": false },
+    { "id": "media",    "ur": "نعت، درود و ویڈیو", "ic": "🎵", "g": "more",  "live": false },
+    { "id": "guide",    "ur": "رہنمائی",         "ic": "❓", "g": "help",  "live": true },
+    { "id": "settings", "ur": "سیٹنگز",          "ic": "⚙️", "g": "help",  "live": true },
+    { "id": "about",    "ur": "HAITech کے بارے میں", "ic": "ℹ️", "g": "help", "live": true }
+  ],
+  "groups": { "main": "اہم", "tools": "اوزار", "more": "مزید", "help": "مدد و ترتیبات" },
+  "quranOptions": {
+    "layouts": ["تاج کمپنی 16 لائن (Default)", "IndoPak 15 لائن"],
+    "translations": ["فتح محمد جالندھری (اردو)", "Saheeh International (English)"],
+    "tafsirs": ["تفسیر ابن کثیر (اردو)"],
+    "qaris": ["آپ کی اپنی ریکارڈ شدہ آواز (Default)"]
+  },
+  "daily": {
+    "ayahNote": "آج کی آیت QUL کے تصدیق شدہ ڈیٹا سے یہاں آئے گی۔ قرآن کا متن ہاتھ سے نہیں لکھا جاتا۔",
+    "hadith": { "ur": "اعمال کا دارومدار نیتوں پر ہے۔", "src": "صحیح بخاری" },
+    "qaul": "نماز دل کا سکون اور مومن کی معراج ہے۔"
+  },
+  "azkar": ["صبح کے اذکار (آیت الکرسی، معوذات)", "شام کے اذکار (سید الاستغفار)", "رات سونے کے اذکار (تسبیح فاطمہؓ)"],
+  "lovedLocked": [
+    { "id": "locked1", "name": "محترمہ کلثوم (مرحومہ)", "kind": "marhoom", "dua": "اللہ تعالیٰ ان کی مغفرت فرمائے، درجات بلند کرے اور جنت الفردوس میں اعلیٰ مقام عطا فرمائے۔" },
+    { "id": "locked2", "name": "حاجی اللہ وسایا (حیات)", "kind": "hayat", "dua": "اللہ تعالیٰ انہیں مکمل صحت، تندرستی، سکون اور لمبی بابرکت زندگی عطا فرمائے۔ آمین!" }
   ]
 }
